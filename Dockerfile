@@ -1,4 +1,4 @@
-FROM golang:1.27@sha256:e519d3b0a5b285e5aa53ab9eef02bc6bbb9cb04608389b743a136a9ce75f0d1e
+FROM golang:1.27@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
 
 # https://packages.debian.org/trixie/unzip
 # renovate: suite=trixie depName=unzip
@@ -12,7 +12,7 @@ ARG TARGETARCH
 
 # Install Terraform
 # renovate: datasource=github-releases depName=hashicorp/terraform versioning=hashicorp
-ARG TERRAFORM_VERSION=1.17.1
+ARG TERRAFORM_VERSION=1.17.3
 RUN case "$TARGETARCH" in amd64|arm64) ARCH="$TARGETARCH" ;; *) echo "Unsupported architecture: $TARGETARCH" >&2; exit 1 ;; esac && \
     curl --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 -fsSLo terraform.zip https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_${ARCH}.zip && \
     curl --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 -fsSLo terraform_SHA256SUMS https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_SHA256SUMS && \
@@ -38,7 +38,7 @@ RUN case "$TARGETARCH" in amd64) ARCH="x86_64" ;; arm64) ARCH="arm64" ;; *) echo
     rm checksums.txt conftest.sha256
 
 # renovate: datasource=github-tags depName=golang/tools
-ARG GOIMPORTS_VERSION=0.52.0
+ARG GOIMPORTS_VERSION=0.54.0
 RUN go install golang.org/x/tools/cmd/goimports@v${GOIMPORTS_VERSION}
 
 # A successful cross-platform build must also execute the bundled binaries.
