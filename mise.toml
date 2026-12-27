@@ -16,8 +16,8 @@ run = "yamllint -c .yamllint .github .yamllint .yamlfmt"
 [tasks.shellcheck]
 description = "Check shell scripts and Bash syntax"
 run = '''
-shellcheck scripts/*.sh .github/workflows/scripts/*.sh
-for script in scripts/*.sh .github/workflows/scripts/*.sh; do
+shellcheck scripts/*.sh
+for script in scripts/*.sh; do
   bash -n "$script"
 done
 '''

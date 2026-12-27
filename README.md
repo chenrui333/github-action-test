@@ -18,7 +18,7 @@ may preserve a specific reproduction.
 | Containers | [Dockerfile](Dockerfile), `docker.yml` (main-branch publication), and `release.yml` (release publication). |
 | Tools and HTTP | `lang-*.yml` probe tool versions; [hurl/](hurl/) holds HTTP fixtures, including historical response assertions. Scheduled website checks are advisory. |
 | Maintenance | [mise.toml](mise.toml), `lint.yml`, `link-checker.yml`, and [Renovate config](.github/renovate.json5). |
-| Helpers | [scripts/](scripts/) contains the dispatch client; [workflow scripts](.github/workflows/scripts/) contains the historical Linux Homebrew bootstrap. |
+| Helpers | [scripts/](scripts/) contains the dispatch client. |
 
 Workflow filenames above are in [.github/workflows/](.github/workflows/).
 See [awesome-github-actions.md](awesome-github-actions.md) for the action picker and
