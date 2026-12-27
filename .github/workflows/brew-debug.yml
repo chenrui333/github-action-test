@@ -34,23 +34,23 @@ jobs:
     steps:
       - run: echo "dummy job"
 
-  # # debug formula run on macos-14-arm
-  # formula-debug-macos-14-arm:
-  #   runs-on: macos-14 # macos-14 is arm runner
-  #   if: github.event_name == 'pull_request'
-  #   defaults:
-  #     run:
-  #       # simplify the debugging flow
-  #       # https://docs.brew.sh/FAQ#why-should-i-install-homebrew-in-the-default-location
-  #       working-directory: /opt/homebrew/Library/Taps/homebrew/homebrew-core
-  #   steps:
-  #     # The image has no homebrew/core tap, so create the default working directory first.
-  #     - run: brew update && brew tap homebrew/core
-  #       working-directory: ${{ github.workspace }}
-  #     - name: Setup upterm session
-  #       uses: owenthereal/action-upterm@6c2d60e09009f59cb4c45c88767c78701f14d121 # v2
-  #       with:
-  #         limit-access-to-actor: false
+  # debug formula run on macos-26-arm
+  formula-debug-macos-26-arm:
+    runs-on: macos-26 # macos-26 is arm runner
+    if: github.event_name == 'pull_request'
+    defaults:
+      run:
+        # simplify the debugging flow
+        # https://docs.brew.sh/FAQ#why-should-i-install-homebrew-in-the-default-location
+        working-directory: /opt/homebrew/Library/Taps/homebrew/homebrew-core
+    steps:
+      # The image has no homebrew/core tap, so create the default working directory first.
+      - run: brew update && brew tap homebrew/core
+        working-directory: ${{ github.workspace }}
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@6c2d60e09009f59cb4c45c88767c78701f14d121 # v2
+        with:
+          limit-access-to-actor: false
 
   # # debug formula run on macos-15-intel
   # formula-debug-macos-15-intel:
