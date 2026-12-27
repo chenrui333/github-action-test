@@ -44,7 +44,9 @@ jobs:
   #       # https://docs.brew.sh/FAQ#why-should-i-install-homebrew-in-the-default-location
   #       working-directory: /opt/homebrew/Library/Taps/homebrew/homebrew-core
   #   steps:
-  #     - run: brew update
+  #     # The image has no homebrew/core tap, so create the default working directory first.
+  #     - run: brew update && brew tap homebrew/core
+  #       working-directory: ${{ github.workspace }}
   #     - name: Setup upterm session
   #       uses: owenthereal/action-upterm@6c2d60e09009f59cb4c45c88767c78701f14d121 # v2
   #       with:
