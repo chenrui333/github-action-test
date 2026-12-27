@@ -98,13 +98,13 @@ jobs:
   #       # https://docs.brew.sh/FAQ#why-should-i-install-homebrew-in-the-default-location
   #       working-directory: /home/linuxbrew/.linuxbrew/Homebrew/Library/Taps/homebrew/homebrew-core
   #   steps:
-  #     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-  #       with:
-  #         persist-credentials: false
-  #     - name: Setup Homebrew
+  #     # Homebrew is preinstalled on the image, but not on PATH.
+  #     - name: Add Homebrew to PATH
   #       working-directory: ${{ github.workspace }}
-  #       run: |
-  #         .github/workflows/scripts/install_homebrew.sh
+  #       run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+  #     # Also taps homebrew/core, because HOMEBREW_NO_INSTALL_FROM_API is set.
+  #     - run: brew update
+  #       working-directory: ${{ github.workspace }}
 
   #     - name: Setup upterm session
   #       uses: owenthereal/action-upterm@6c2d60e09009f59cb4c45c88767c78701f14d121 # v2
