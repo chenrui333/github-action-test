@@ -27,7 +27,7 @@
 - Preserve pinned action SHAs and inline Renovate annotations (`# renovate: ...`) so Renovate can continue updating versions and digests cleanly.
 - Use SHA-pinned `owenthereal/action-upterm` for new interactive jobs. Keep debug sessions separate from credential-bearing jobs; old PRs may still use tmate.
 - For Homebrew workflows, keep the shared env guardrails unless the task is explicitly about changing them: `HOMEBREW_DEVELOPER`, `HOMEBREW_NO_AUTO_UPDATE`, `HOMEBREW_NO_ANALYTICS`, `HOMEBREW_NO_BUILD_ERROR_ISSUES`, `HOMEBREW_ARM64_TESTING`, `HOMEBREW_NO_INSTALL_CLEANUP`, `HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK`, and `HOMEBREW_NO_INSTALL_FROM_API`.
-- If you touch Linux ARM Homebrew bootstrap logic, inspect `.github/workflows/scripts/install_homebrew.sh` instead of re-implementing the setup inline.
+- Linux runner images, including ARM, preinstall Homebrew but leave it off `PATH`. Add `/home/linuxbrew/.linuxbrew/bin` to `GITHUB_PATH` and run `brew update` instead of bootstrapping Homebrew.
 - If you update a workflow pattern that also appears in commented examples, update the commented template too when it is clearly intended as a copy/paste starting point.
 
 ## Validation
