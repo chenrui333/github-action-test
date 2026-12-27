@@ -1,0 +1,15 @@
+.github/workflows/brew-debug.yml
+  h_9df9c32c3f321d 37-41,43-50
+  h_9df9c32c3f321d 42,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad1232f4bd7aff2e6ab064227255759a98f5a121",
+  "prompts": {},
+  "humans": {
+    "h_9df9c32c3f321d": {
+      "author": "Rui Chen <rui@chenrui.dev>"
+    }
+  }
+}
