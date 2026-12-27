@@ -28,6 +28,7 @@
 - Use SHA-pinned `owenthereal/action-upterm` for new interactive jobs. Keep debug sessions separate from credential-bearing jobs; old PRs may still use tmate.
 - For Homebrew workflows, keep the shared env guardrails unless the task is explicitly about changing them: `HOMEBREW_DEVELOPER`, `HOMEBREW_NO_AUTO_UPDATE`, `HOMEBREW_NO_ANALYTICS`, `HOMEBREW_NO_BUILD_ERROR_ISSUES`, `HOMEBREW_ARM64_TESTING`, `HOMEBREW_NO_INSTALL_CLEANUP`, `HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK`, and `HOMEBREW_NO_INSTALL_FROM_API`.
 - Linux runner images, including ARM, preinstall Homebrew but leave it off `PATH`. Add `/home/linuxbrew/.linuxbrew/bin` to `GITHUB_PATH` and run `brew update` instead of bootstrapping Homebrew.
+- macOS arm64 images have no `homebrew/core` tap. Run `brew tap homebrew/core` from `github.workspace` before any step that uses the tap as its working directory.
 - If you update a workflow pattern that also appears in commented examples, update the commented template too when it is clearly intended as a copy/paste starting point.
 
 ## Validation
